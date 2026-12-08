@@ -46,3 +46,34 @@ pages.forEach(page => {
       page.classList.remove("loading")
     })
 })
+
+const themeToggle = document.querySelector("#theme-toggle")
+const themeLabel = document.querySelector("#theme-label")
+const darkModePreference = window.matchMedia("(prefers-color-scheme: light)")
+const savedTheme = localStorage.getItem("theme")
+
+if (savedTheme === "light" || savedTheme === "dark") {
+  document.documentElement.dataset.theme = savedTheme
+}
+
+function updateThemeToggle() {
+  const isDark = document.documentElement.dataset.theme
+    ? document.documentElement.dataset.theme === "dark"
+    : darkModePreference.matches
+
+  themeLabel.textContent = isDark ? "Dark" : "Light"
+  themeToggle.setAttribute("aria-pressed", String(isDark))
+}
+
+updateThemeToggle()
+
+themeToggle.addEventListener("click", () => {
+  const isDark = document.documentElement.dataset.theme
+    ? document.documentElement.dataset.theme === "dark"
+    : darkModePreference.matches
+  const theme = isDark ? "light" : "dark"
+
+  document.documentElement.dataset.theme = theme
+  localStorage.setItem("theme", theme)
+  updateThemeToggle()
+})
