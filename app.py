@@ -10,10 +10,13 @@ app = Flask(__name__)
 def home():
     color = random.choice(["Red", "Green", "Blue"])
     panels = [
-        {"title": "Google", "url": "https://www.google.com/in"},
-        {"title": "YouTube", "url": "https://www.youtube.com"},
-        {"title": "X", "url": "https://x.com/"},
-        {"title": "BBC News", "url": "https://www.bbc.com/news"},
+        {"title": "Anthropic", "url": "https://www.anthropic.com/"},
+        {"title": "ChatGPT", "url": "https://chatgpt.com/"},
+        {"title": "OpenAI", "url": "https://openai.com/"},
+        {"title": "ABC News", "url": "https://www.abcnews.com"},
+        {"title": "Fox News", "url": "https://www.foxnews.com/"},
+        {"title": "Republic", "url": "https://www.republicworld.com/"},
+        {"title": "Error", "url": "https://#.com/"},
     ]
     return render_template("home.html", panels=panels)
 
