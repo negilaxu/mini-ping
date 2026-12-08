@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="url-check-content">
+  <div class="url-check-card">
+    <p class="about-eyebrow">ON-DEMAND CHECK</p>
+    <h2>Check a website</h2>
+    <p class="url-check-description">
+      Enter a public HTTP or HTTPS URL to see its response time and HTTP status.
+    </p>
+
+    <form class="url-check-form" method="post">
+      <label for="url">Website URL</label>
+      <div class="url-check-fields">
+        <input
+          id="url"
+          name="url"
+          type="url"
+          placeholder="https://example.com"
+          value="{{ submitted_url }}"
+          autocomplete="url"
+          required
+        />
+        <button type="submit">Check response</button>
+      </div>
+      <p class="url-check-help">
+        Public websites on standard HTTP or HTTPS ports only.
+      </p>
+    </form>
+
+    {% if error %}
+    <p class="url-check-error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    {% if result %}
+    <div class="url-check-result" role="status">
+      <p class="about-eyebrow">RESULT</p>
+      <div class="url-check-metrics">
+        <div>
+          <span>HTTP status</span>
+          <strong>{{ result.status_code }}</strong>
+        </div>
+        <div>
+          <span>Response time</span>
+          <strong>{{ result.duration_ms }} ms</strong>
+        </div>
+      </div>
+      {% if result.status_code >= 300 and result.status_code < 400 %}
+      <p class="url-check-help">This URL returned a redirect; MiniPing does not follow redirects.</p>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
