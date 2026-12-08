@@ -2,7 +2,8 @@
 
 MiniPing is a lightweight Flask web application for checking the availability, HTTP status, and response time of public websites.
 
-**Note: MiniPing is not a continuous monitoring system.** It takes one-time snapshots only when the home dashboard loads or a URL is submitted.
+> [!NOTE]
+> MiniPing is not a continuous monitoring system.
 
 ## Features
 
