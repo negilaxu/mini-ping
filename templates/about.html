@@ -1,4 +1,56 @@
-{% extends "layout.html" %} {% block content %}
+{% extends "layout.html" %}
 
-<h1>About MiniPing</h1>
+{% block content %}
+<div class="about-content">
+  <div class="about-hero">
+    <p class="about-eyebrow">A lightweight website checker</p>
+    <h2>Get a quick read on site speed.</h2>
+    <p class="about-description">
+      The home dashboard checks a preset list of websites. Use the URL checker to run a one-off check on another public site.
+    </p>
+    <p class="about-check-link">
+      Want to check another site?
+      <a href="{{ url_for('check_url') }}">Check a URL</a>
+    </p>
+  </div>
+
+  <div class="about-features">
+    <article class="about-card">
+      <span class="about-card-number">01</span>
+      <h3>Response time</h3>
+      <p>See time to HTTP response headers in milliseconds for dashboard and manual checks.</p>
+    </article>
+    <article class="about-card">
+      <span class="about-card-number">02</span>
+      <h3>Status at a glance</h3>
+      <p>The dashboard color-codes successful and redirect responses; manual checks show the status code.</p>
+    </article>
+    <article class="about-card">
+      <span class="about-card-number">03</span>
+      <h3>Small and focused</h3>
+      <p>A Flask backend and a simple dashboard keep checks easy to understand.</p>
+    </article>
+  </div>
+
+  <div class="about-how">
+    <div>
+      <p class="about-eyebrow">HOW IT WORKS</p>
+      <h3>From request to signal</h3>
+    </div>
+    <ol class="about-steps">
+      <li>
+        <span class="about-step-number">01</span>
+        <p><strong>Run a check</strong>Use the preset dashboard or submit a public URL.</p>
+      </li>
+      <li>
+        <span class="about-step-number">02</span>
+        <p><strong>See the result</strong>View elapsed milliseconds and, for manual checks, the HTTP status.</p>
+      </li>
+    </ol>
+  </div>
+
+  <p class="about-note">
+    Checks are one-time snapshots, not continuous monitoring.
+  </p>
+</div>
 {% endblock %}
