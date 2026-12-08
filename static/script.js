@@ -23,20 +23,26 @@ pages.forEach(page => {
     .interpolate(d3.interpolateHsl)
 
   // use Ajax and our Python API to get the url
-  fetch("/ping?url=" + url)
-    .then(response => response.json())
+  fetch("/ping?" + new URLSearchParams({ url }))
+    .then(response => {
+      if (!response.ok) {
+        throw new Error("The URL check failed")
+      }
+
+      return response.json()
+    })
     .then(data => {
       // from the data for each one, show how long
       resultTag.innerHTML = data.speed + "ms"
 
       // if its a valid url, good to go
-      if (data.code === 200 || data.code == 301) {
+      if (data.code >= 200 && data.code < 400) {
         page.style.setProperty("--highlight", speedScale(data.speed))
       } else {
         page.classList.add("error")
       }
     })
-    .catch(err => {
+    .catch(() => {
       // if errors, show them
       resultTag.innerHTML = "Error"
       page.classList.add("error")
@@ -49,7 +55,7 @@ pages.forEach(page => {
 
 const themeToggle = document.querySelector("#theme-toggle")
 const themeLabel = document.querySelector("#theme-label")
-const darkModePreference = window.matchMedia("(prefers-color-scheme: light)")
+const darkModePreference = window.matchMedia("(prefers-color-scheme: dark)")
 const savedTheme = localStorage.getItem("theme")
 
 if (savedTheme === "light" || savedTheme === "dark") {
