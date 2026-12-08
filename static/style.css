@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@500&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap');
 @import url("base.css");
 
 :root {
@@ -8,6 +8,7 @@
   --text: #22222a;
   --default-highlight: #eeeeee;
   --url: #99999a;
+  --about-accent: #174ea6;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -17,6 +18,7 @@
     --default-highlight: #33333a;
     --text: #ffffff;
     --url: #99999a;
+    --about-accent: #4fed8d;
   }
 }
 
@@ -26,6 +28,7 @@
   --default-highlight: #33333a;
   --text: #ffffff;
   --url: #99999a;
+  --about-accent: #4fed8d;
 }
 
 @keyframes loading {
@@ -158,6 +161,232 @@ section {
   grid-gap: 24px;
 }
 
+.about-content {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 24px;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-bottom: 32px;
+}
+
+.about-hero,
+.about-card,
+.about-how {
+  border: 1px solid var(--default-highlight);
+  border-radius: 20px;
+  background-color: var(--panels);
+}
+
+.about-hero {
+  padding: clamp(28px, 6vw, 64px);
+  background-image: linear-gradient(135deg, var(--panels), var(--background));
+}
+
+.about-eyebrow,
+.about-card-number,
+.about-step-number {
+  color: var(--about-accent);
+  font-family: IBM Plex Mono, monospace;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.about-hero h2 {
+  max-width: 760px;
+  margin: 12px 0 16px;
+  font-size: clamp(40px, 7vw, 72px);
+  letter-spacing: -0.04em;
+}
+
+.about-description {
+  max-width: 620px;
+  color: var(--url);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.about-check-link {
+  margin-top: 20px;
+  color: var(--text);
+}
+
+.about-check-link a {
+  color: var(--about-accent);
+  font-weight: 500;
+}
+
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.about-card {
+  padding: 24px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--about-accent);
+}
+
+.about-card h3,
+.about-how h3 {
+  margin: 14px 0 8px;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.about-card p,
+.about-steps p {
+  color: var(--url);
+  line-height: 1.6;
+}
+
+.about-how {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.8fr) 1.5fr;
+  gap: 32px;
+  padding: clamp(24px, 4vw, 40px);
+}
+
+.about-how h3 {
+  margin-top: 12px;
+}
+
+.about-steps li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--default-highlight);
+}
+
+.about-steps strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+.about-note {
+  color: var(--url);
+  font-size: 14px;
+  text-align: center;
+}
+
+.url-check-content {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding-bottom: 32px;
+}
+
+.url-check-card {
+  padding: clamp(24px, 5vw, 48px);
+  border: 1px solid var(--default-highlight);
+  border-radius: 20px;
+  background-color: var(--panels);
+}
+
+.url-check-card h2 {
+  margin: 12px 0;
+  font-size: clamp(32px, 5vw, 48px);
+}
+
+.url-check-description {
+  color: var(--url);
+}
+
+.url-check-form {
+  margin-top: 28px;
+}
+
+.url-check-form label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.url-check-fields {
+  display: flex;
+  gap: 12px;
+}
+
+.url-check-fields input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid var(--default-highlight);
+  border-radius: 10px;
+  background-color: var(--background);
+  color: var(--text);
+  font: inherit;
+}
+
+.url-check-fields input:focus-visible,
+.url-check-fields button:focus-visible {
+  outline: 2px solid var(--about-accent);
+  outline-offset: 2px;
+}
+
+.url-check-fields button {
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 10px;
+  background-color: var(--about-accent);
+  color: var(--background);
+  font: inherit;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.url-check-fields button:hover {
+  filter: brightness(1.1);
+}
+
+.url-check-help {
+  margin-top: 8px;
+  color: var(--url);
+  font-size: 14px;
+}
+
+.url-check-error {
+  margin-top: 20px;
+  color: #b42318;
+}
+
+.url-check-result {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--default-highlight);
+}
+
+.url-check-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.url-check-metrics div {
+  display: grid;
+  gap: 4px;
+}
+
+.url-check-metrics span {
+  color: var(--url);
+  font-size: 14px;
+}
+
+.url-check-metrics strong {
+  font-family: IBM Plex Mono, monospace;
+  font-size: 24px;
+}
+
 div.page {
   --highlight: var(--default-highlight);
 
@@ -190,8 +419,12 @@ h1:before {
 h2 {
   font-size: 40px;
   line-height: 1.1;
-  font-weight: 500;
+  font-weight: 400;
   margin-bottom: 8px;
+}
+
+h3 {
+  font-weight: 400;
 }
 
 p.url {
@@ -236,6 +469,15 @@ output:before {
 @media (max-width: 500px) {
   section {
     grid-template-columns: 1fr;
+  }
+
+  .about-how {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .url-check-fields {
+    flex-direction: column;
   }
 
   h2 {
